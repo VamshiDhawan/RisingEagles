@@ -25,12 +25,26 @@
     document.querySelectorAll('.panel').forEach(function (s) { io.observe(s); });
   }
 
-  document.getElementById('form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var n = document.getElementById('note-msg');
-    if (!document.getElementById('email').value.trim() || !document.getElementById('msg').value.trim()) { n.textContent = 'Add your email and a message so we can reply.'; return; }
-    n.textContent = 'This form is not connected to an inbox yet. Connect it before launch.';
-  });
+document.getElementById('form').addEventListener('submit', function (e) {
+  e.preventDefault();
+
+  var name = document.getElementById('name').value;
+  var email = document.getElementById('email').value;
+  var topic = document.getElementById('topic').value;
+  var msg = document.getElementById('msg').value;
+
+  var text =
+    '*New RisingEagles Contact Form*%0A%0A' +
+    'Name: ' + name + '%0A' +
+    'Email: ' + email + '%0A' +
+    'Topic: ' + topic + '%0A' +
+    'Message: ' + msg;
+
+  window.open(
+    'https://wa.me/916304408259?text=' + text,
+    '_blank'
+  );
+});
 
   var c = document.getElementById('embers');
   if (c && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
